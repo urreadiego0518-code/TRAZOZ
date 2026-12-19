@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/main.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/world/island.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/tracing/anchor_point.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.13, 0.2, 0.38, 1)
@@ -69,7 +70,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.5)
 [node name="AnchorPuente" parent="Anchors" instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -16)
 
+[node name="Player" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4)
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4)
+
 [node name="DebugCamera" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.887, 0.462, 0, -0.462, 0.887, 0, 9, 15)
-current = true
 fov = 70.0

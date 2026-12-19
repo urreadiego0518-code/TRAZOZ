@@ -67,10 +67,15 @@ func _run(main: Node) -> void:
 	if unicas.size() != posiciones.size():
 		failures.append("Anclajes superpuestos")
 
-	# 4. Cámara de revisión presente y mirando al mundo.
+	# 4. Cámara: la del jugador activa; DebugCamera queda como respaldo inactivo.
 	var cam := main.get_node_or_null("DebugCamera") as Camera3D
-	if cam == null or not cam.current:
-		failures.append("DebugCamera ausente o no activa")
+	if cam == null:
+		failures.append("DebugCamera ausente (respaldo)")
+	var active := main.get_viewport().get_camera_3d()
+	if active == null or not active.name.ends_with("Camera3D"):
+		failures.append("Ninguna cámara activa")
+	elif active == cam:
+		failures.append("DebugCamera sigue activa: debe mandar la del jugador")
 
 	if failures.is_empty():
 		print("SMOKE_OK: FASE 1 estructural - todo presente")
