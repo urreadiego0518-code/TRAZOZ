@@ -1,0 +1,15 @@
+# Godot 4
+.godot/
+*.translation
+
+# Exportaciones
+export.cfg
+*.console
+builds/
+exports/
+
+# Temporales y sistema
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
